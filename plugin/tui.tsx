@@ -227,8 +227,8 @@ export default Plugin.define({
 
     context.ui.toast.show({
       variant: "info",
-      title: "prime-directives",
-      message: "Prime Directives loaded!",
+      title: "Prime Directives",
+      message: "plugin loaded!",
       duration: 1500,
     })
   },

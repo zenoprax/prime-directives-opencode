@@ -48,13 +48,6 @@ The plugin reads from this on every turn. This ensures that tasks are not forgot
 
 ![](docs/long-horizon-task-tracking.png)
 
-> [!NOTE]
-> Opencode has poor support for task lists:
-> - `OpenCode V1` was not good at handling them (and this was the original impetus for the plugin); and,
-> - `Opencode V2` only has experimental support.
->
-> Even if task list functionality improves the layering of instructions is still useful.
-
 ## Notes
 
 ### Example command
@@ -75,7 +68,7 @@ Add this to your `opencode.jsonc` to get a `/directives` command for managing pr
 - Workflows using parallel agents in separate worktrees will have forked PROJECT directives so a change in one will likely require changing them everywhere. The SESSION directives will be isolated and the SYSTEM directives are shared.
 - I have not tested how sub-agents respond to the plugin.
 - The server-client model in V2 will make the server handle the bulk of the work with the client simple displaying it. `--standalone` mode works as well.
-- If for whatever reason there is no session ID the plugin should fall back to `.opencode/prime-directives/SESSION.md`. Task-list sync and the status sidecar would be skipped. This has not been tested and I'm not sure if ID-less sessions are even possible.
+- If for whatever reason there is no session ID the plugin will fall back to `.opencode/prime-directives/SESSION.md`. Task-list sync and the status sidecar would be skipped. Extreme edge case as I'm not sure if ID-less sessions are even possible.
 - I have not tested this plugin without the TUI but I don't think there is any reason it shouldn't work in the CLI or with `mini` mode. To be confirmed.
 - `SYSTEM.md` will only be defined by the global config. Per-project `opencode.jsonc` files will be read but the `instruction` key's value is ignored.
 

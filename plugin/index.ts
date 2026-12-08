@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "
 import { dirname, join } from "node:path"
 
 const FALLBACK = ".opencode/prime-directives/SESSION.md"
-const TASK_HEADING = "# Task list (auto-synced)"
+const TASK_HEADING = "# Task list (Read-only! Populated by plugin! Don't touch!)"
 
 type TodoStatus = "pending" | "in_progress" | "completed" | "cancelled"
 type TodoPriority = "high" | "medium" | "low"
